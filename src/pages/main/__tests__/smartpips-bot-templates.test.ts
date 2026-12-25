@@ -25,6 +25,17 @@ describe('SmartPips bot templates', () => {
             expect(document.querySelector('block[type="trade"]')).not.toBeNull();
             expect(document.querySelector('block[type="before_purchase"]')).not.toBeNull();
             expect(document.querySelector('block[type="after_purchase"]')).not.toBeNull();
+            const startup = document.querySelector('block[type="trade"] > statement[name="INITIALIZATION"]');
+            expect(startup).not.toBeNull();
+            expect(startup?.querySelectorAll('block[type="variables_set"]')).toHaveLength(4);
+            for (const setting of ['Martingale multiplier', 'Stake', 'Stop loss', 'Take profit']) {
+                expect(startup?.querySelector(`field[name="VAR"]`).textContent).toBe(setting);
+                if (setting !== 'Take profit') {
+                    const nextSetting = startup?.querySelector(`block[type="variables_set"] field[name="VAR"]`);
+                    expect(nextSetting).not.toBeNull();
+                }
+            }
+            expect(document.querySelector('block[type="market"] value[name="AMOUNT"] block[type="variables_get"] field[name="VAR"]')?.textContent).toBe('Stake');
         }
     );
 
