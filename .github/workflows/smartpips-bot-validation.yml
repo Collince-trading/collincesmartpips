@@ -6,6 +6,7 @@ on:
       - "src/pages/main/**"
       - "src/pages/bot-builder/**"
       - "src/external/bot-skeleton/**"
+      - "src/types/**"
       - "package.json"
       - "package-lock.json"
       - "jest.config.ts"
