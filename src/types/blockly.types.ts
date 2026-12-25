@@ -78,6 +78,8 @@ export interface BlocklyUtils {
 
 export interface ExtendedBlocklyWorkspace extends BlocklyWorkspace {
     addBlockNode: (blockNode: Element | null) => void;
+    /** Returns the top-level blocks in the workspace, optionally ordered. */
+    getTopBlocks: (ordered?: boolean) => BlocklyBlock[];
     strategy_to_load?: string;
     current_strategy_id?: string;
     cached_xml?: {
