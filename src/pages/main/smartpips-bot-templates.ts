@@ -5,13 +5,31 @@ const templates: Record<SmartPipsBotTemplate, { name: string; xml: string }> = {
         name: 'Alpha Version 2026 Edition',
         xml: `<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
   <block type="trade" id="alpha_trade" x="0" y="0">
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="alpha_init_martingale">
+        <field name="VAR">Martingale multiplier</field>
+        <value name="VALUE"><block type="math_number"><field name="NUM">2</field></block></value>
+        <next><block type="variables_set" id="alpha_init_stake">
+          <field name="VAR">Stake</field>
+          <value name="VALUE"><block type="math_number"><field name="NUM">0.35</field></block></value>
+          <next><block type="variables_set" id="alpha_init_stop_loss">
+            <field name="VAR">Stop loss</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            <next><block type="variables_set" id="alpha_init_take_profit">
+              <field name="VAR">Take profit</field>
+              <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            </block></next>
+          </block></next>
+        </block></next>
+      </block>
+    </statement>
     <statement name="SUBMARKET">
       <block type="market" id="alpha_market">
         <field name="MARKET_LIST">volidx</field><field name="SUBMARKET_LIST">random_index</field><field name="SYMBOL_LIST">R_100</field>
         <field name="TRADETYPECAT_LIST">digits</field><field name="TRADETYPE_LIST">overunder</field><field name="TYPE_LIST">both</field>
         <field name="CANDLEINTERVAL_LIST">60</field><field name="DURATIONTYPE_LIST">t</field><field name="PAYOUTTYPE_LIST">stake</field><field name="CURRENCY_LIST">USD</field><field name="RESTARTONERROR">FALSE</field>
         <value name="DURATION"><block type="math_number"><field name="NUM">1</field></block></value>
-        <value name="AMOUNT"><block type="math_number"><field name="NUM">0.35</field></block></value>
+        <value name="AMOUNT"><block type="variables_get"><field name="VAR">Stake</field></block></value>
         <value name="PREDICTION"><block type="math_number"><field name="NUM">5</field></block></value>
       </block>
     </statement>
@@ -34,13 +52,31 @@ const templates: Record<SmartPipsBotTemplate, { name: string; xml: string }> = {
         name: 'SMARTPIPS BOT11',
         xml: `<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
   <block type="trade" id="bot11_trade" x="0" y="0">
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="bot11_init_martingale">
+        <field name="VAR">Martingale multiplier</field>
+        <value name="VALUE"><block type="math_number"><field name="NUM">2</field></block></value>
+        <next><block type="variables_set" id="bot11_init_stake">
+          <field name="VAR">Stake</field>
+          <value name="VALUE"><block type="math_number"><field name="NUM">0.35</field></block></value>
+          <next><block type="variables_set" id="bot11_init_stop_loss">
+            <field name="VAR">Stop loss</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            <next><block type="variables_set" id="bot11_init_take_profit">
+              <field name="VAR">Take profit</field>
+              <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            </block></next>
+          </block></next>
+        </block></next>
+      </block>
+    </statement>
     <statement name="SUBMARKET">
       <block type="market" id="bot11_market">
           <field name="MARKET_LIST">volidx</field><field name="SUBMARKET_LIST">random_index</field><field name="SYMBOL_LIST">R_100</field>
           <field name="TRADETYPECAT_LIST">digits</field><field name="TRADETYPE_LIST">evenodd</field><field name="TYPE_LIST">both</field>
           <field name="CANDLEINTERVAL_LIST">60</field><field name="DURATIONTYPE_LIST">t</field><field name="PAYOUTTYPE_LIST">stake</field><field name="CURRENCY_LIST">USD</field><field name="RESTARTONERROR">FALSE</field>
           <value name="DURATION"><block type="math_number"><field name="NUM">1</field></block></value>
-          <value name="AMOUNT"><block type="math_number"><field name="NUM">0.35</field></block></value>
+          <value name="AMOUNT"><block type="variables_get"><field name="VAR">Stake</field></block></value>
       </block>
     </statement>
   </block>
@@ -56,13 +92,31 @@ const templates: Record<SmartPipsBotTemplate, { name: string; xml: string }> = {
         name: 'AI SIGNAL SCANNER',
         xml: `<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
   <block type="trade" id="scanner_trade" x="0" y="0">
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="scanner_init_martingale">
+        <field name="VAR">Martingale multiplier</field>
+        <value name="VALUE"><block type="math_number"><field name="NUM">2</field></block></value>
+        <next><block type="variables_set" id="scanner_init_stake">
+          <field name="VAR">Stake</field>
+          <value name="VALUE"><block type="math_number"><field name="NUM">0.35</field></block></value>
+          <next><block type="variables_set" id="scanner_init_stop_loss">
+            <field name="VAR">Stop loss</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            <next><block type="variables_set" id="scanner_init_take_profit">
+              <field name="VAR">Take profit</field>
+              <value name="VALUE"><block type="math_number"><field name="NUM">5</field></block></value>
+            </block></next>
+          </block></next>
+        </block></next>
+      </block>
+    </statement>
     <statement name="SUBMARKET">
       <block type="market" id="scanner_market">
         <field name="MARKET_LIST">volidx</field><field name="SUBMARKET_LIST">random_index</field><field name="SYMBOL_LIST">R_100</field>
         <field name="TRADETYPECAT_LIST">digits</field><field name="TRADETYPE_LIST">matchesdiffers</field><field name="TYPE_LIST">both</field>
         <field name="CANDLEINTERVAL_LIST">60</field><field name="DURATIONTYPE_LIST">t</field><field name="PAYOUTTYPE_LIST">stake</field><field name="CURRENCY_LIST">USD</field><field name="RESTARTONERROR">FALSE</field>
         <value name="DURATION"><block type="math_number"><field name="NUM">1</field></block></value>
-        <value name="AMOUNT"><block type="math_number"><field name="NUM">0.35</field></block></value>
+        <value name="AMOUNT"><block type="variables_get"><field name="VAR">Stake</field></block></value>
         <value name="PREDICTION"><block type="math_number"><field name="NUM">7</field></block></value>
       </block>
     </statement>
