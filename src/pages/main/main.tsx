@@ -52,6 +52,7 @@ const AnalysisTool = lazy(() => import('../analysis-tool'));
 
 
 const SmartPipsTradingBots = ({ handleTabChange }: { handleTabChange: (index: number) => void }) => {
+    const { quick_strategy } = useStore();
     const [category, setCategory] = useState('Free Bots');
     const [search, setSearch] = useState('');
     const [selectedBot, setSelectedBot] = useState<string | null>(null);
@@ -86,7 +87,7 @@ const SmartPipsTradingBots = ({ handleTabChange }: { handleTabChange: (index: nu
                 <input type='search' value={search} onChange={event => setSearch(event.target.value)} placeholder='Search bots...' aria-label='Search bots' />
             </div>
             {selectedBot && <div className='smartpips-bots-selected' role='status'>
-                <strong>{selectedBot}</strong> strategy loaded request queued. The workspace will open with the template; review the settings before you run it.
+                <strong>{selectedBot}</strong> Load requested. The template will appear in Bot Builder when the workspace is ready. Review the settings before running it.
                 <button type='button' onClick={() => handleTabChange(1)}>Open Bot Builder</button>
                 <button type='button' className='smartpips-bots-selected__dismiss' onClick={() => setSelectedBot(null)} aria-label='Dismiss selected bot notice'>×</button>
             </div>}
@@ -99,7 +100,7 @@ const SmartPipsTradingBots = ({ handleTabChange }: { handleTabChange: (index: nu
                     </div>
                     <div className='smartpips-bot-card__rating' aria-label='5 out of 5 stars'>★★★★★</div>
                     <p className='smartpips-bot-card__description'>{bot.description}</p>
-                    <button type='button' className='smartpips-bot-card__load' onClick={() => { if (bot.calculator) { handleTabChange(9); return; } if (bot.template) { queueSmartPipsBot(bot.template); setSelectedBot(bot.title); handleTabChange(1); } else { setSelectedBot(bot.title); } }}>{bot.calculator ? 'OPEN CALCULATOR' : bot.template ? 'LOAD BOT' : bot.premium ? 'LOAD PREMIUM BOT' : 'LOAD BOT'}</button>
+                    <button type='button' className='smartpips-bot-card__load' onClick={() => { if (bot.calculator) { handleTabChange(9); return; } if (bot.template) { quick_strategy.setFormVisibility(false); queueSmartPipsBot(bot.template); setSelectedBot(bot.title); handleTabChange(1); } else { setSelectedBot(bot.title); } }}>{bot.calculator ? 'OPEN CALCULATOR' : bot.template ? 'LOAD BOT' : bot.premium ? 'LOAD PREMIUM BOT' : 'LOAD BOT'}</button>
                 </article>)}
                 {visibleBots.length === 0 && <div className='smartpips-bots-empty'>No bots found for this category and search.</div>}
             </div>
