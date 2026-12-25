@@ -1,0 +1,47 @@
+name: SmartPips bot validation
+
+on:
+  pull_request:
+    paths:
+      - "src/pages/main/**"
+      - "src/pages/bot-builder/**"
+      - "src/external/bot-skeleton/**"
+      - "package.json"
+      - "package-lock.json"
+      - "jest.config.ts"
+      - ".github/workflows/smartpips-bot-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smartpips-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Tests, types, and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Test SmartPips templates
+        run: npm run test -- --runInBand src/pages/main/__tests__/smartpips-bot-templates.test.ts
+
+      - name: Type-check application
+        run: npm run type-check
+
+      - name: Build production application
+        run: npm run build
