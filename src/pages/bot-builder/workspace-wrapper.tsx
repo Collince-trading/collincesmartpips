@@ -54,7 +54,7 @@ const WorkspaceWrapper = observer(() => {
 
                 const topLevelTypes = new Set(workspace.getTopBlocks(false).map(block => block.type));
                 const hasExpectedBlocks =
-                    topLevelTypes.has('trade') &&
+                    topLevelTypes.has('trade_definition') &&
                     topLevelTypes.has('before_purchase') &&
                     topLevelTypes.has('after_purchase');
 
