@@ -27,14 +27,10 @@ describe('SmartPips bot templates', () => {
             expect(document.querySelector('block[type="after_purchase"]')).not.toBeNull();
             const startup = document.querySelector('block[type="trade"] > statement[name="INITIALIZATION"]');
             expect(startup).not.toBeNull();
-            expect(startup?.querySelectorAll('block[type="variables_set"]')).toHaveLength(4);
-            for (const setting of ['Martingale multiplier', 'Stake', 'Stop loss', 'Take profit']) {
-                expect(startup?.querySelector(`field[name="VAR"]`).textContent).toBe(setting);
-                if (setting !== 'Take profit') {
-                    const nextSetting = startup?.querySelector(`block[type="variables_set"] field[name="VAR"]`);
-                    expect(nextSetting).not.toBeNull();
-                }
-            }
+            const startupSettings = Array.from(startup?.querySelectorAll('block[type="variables_set"] > field[name="VAR"]') ?? []).map(field => field.textContent);
+            expect(startupSettings).toEqual(['Martingale multiplier', 'Stake', 'Stop loss', 'Take profit']);
+            const defaults = Array.from(startup?.querySelectorAll('block[type="variables_set"] > value[name="VALUE"] > block[type="math_number"] > field[name="NUM"]') ?? []).map(field => field.textContent);
+            expect(defaults).toEqual(['2', '0.35', '5', '5']);
             expect(document.querySelector('block[type="market"] value[name="AMOUNT"] block[type="variables_get"] field[name="VAR"]')?.textContent).toBe('Stake');
         }
     );
